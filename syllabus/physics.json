@@ -1,0 +1,382 @@
+{
+  "chapters": [
+    {
+      "name": "Units and Measurements",
+      "weight": "low",
+      "topics": [
+        "Units of measurements",
+        "System of units, SI Units",
+        "Fundamental and derived units",
+        "Least count, significant figures",
+        "Errors in measurements",
+        "Dimensions of Physics quantities",
+        "Dimensional analysis and its applications"
+      ]
+    },
+    {
+      "name": "Kinematics",
+      "weight": "high",
+      "topics": [
+        "Frame of reference",
+        "Motion in a straight line",
+        "Speed and velocity",
+        "Uniform and non-uniform motion",
+        "Average speed and instantaneous velocity",
+        "Uniformly accelerated motion",
+        "Velocity-time, position-time graph",
+        "Relations for uniformly accelerated motion",
+        "Relative velocity",
+        "Motion in a plane",
+        "Projectile motion",
+        "Uniform circular motion"
+      ]
+    },
+    {
+      "name": "Laws of Motion",
+      "weight": "high",
+      "topics": [
+        "Force and inertia",
+        "Newton's first law of motion",
+        "Momentum",
+        "Newton's second Law of motion",
+        "Impulse",
+        "Newton's third Law of motion",
+        "Law of conservation of linear momentum and its applications",
+        "Equilibrium of concurrent forces",
+        "Static and Kinetic friction",
+        "Laws of friction",
+        "Rolling friction",
+        "Dynamics of uniform circular motion",
+        "Centripetal force and its applications",
+        "Vehicle on a level circular road",
+        "Vehicle on a banked road"
+      ]
+    },
+    {
+      "name": "Work, Energy and Power",
+      "weight": "high",
+      "topics": [
+        "Work done by a constant force and a variable force",
+        "Kinetic and potential energies",
+        "Work-energy theorem",
+        "Power",
+        "Potential energy of a spring",
+        "Conservation of mechanical energy",
+        "Conservative and non-conservative forces",
+        "Motion in a vertical circle",
+        "Elastic and inelastic collisions in one and two dimensions"
+      ]
+    },
+    {
+      "name": "Rotational Motion",
+      "weight": "high",
+      "topics": [
+        "Centre of mass of a two-particle system",
+        "Centre of mass of a rigid body",
+        "Basic concepts of rotational motion",
+        "Moment of a force",
+        "Torque",
+        "Angular momentum",
+        "Conservation of angular momentum and its applications",
+        "Moment of inertia",
+        "Radius of gyration",
+        "Values of moments of inertia for simple geometrical objects",
+        "Parallel and perpendicular axes theorems and their applications",
+        "Equilibrium of rigid bodies",
+        "Rigid body rotation and equations of rotational motion",
+        "Comparison of linear and rotational motions"
+      ]
+    },
+    {
+      "name": "Gravitation",
+      "weight": "medium",
+      "topics": [
+        "Universal law of gravitation",
+        "Acceleration due to gravity and its variation with altitude and depth",
+        "Kepler's law of planetary motion",
+        "Gravitational potential energy",
+        "Gravitational potential",
+        "Escape velocity",
+        "Motion of a satellite",
+        "Orbital velocity",
+        "Time period and energy of satellite"
+      ]
+    },
+    {
+      "name": "Properties of Solids and Liquids",
+      "weight": "medium",
+      "topics": [
+        "Elastic behaviour",
+        "Stress-strain relationship",
+        "Hooke's Law",
+        "Young's modulus, bulk modulus and modulus of rigidity",
+        "Pressure due to a fluid column",
+        "Pascal's law and its applications",
+        "Effect of gravity on fluid pressure",
+        "Viscosity",
+        "Stoke's law",
+        "Terminal velocity",
+        "Streamline and turbulent flow",
+        "Critical velocity",
+        "Bernoulli's principle and its applications",
+        "Surface energy and surface tension",
+        "Angle of contact",
+        "Excess of pressure across a curved surface",
+        "Application of surface tension: drops, bubbles and capillary rise",
+        "Heat, temperature, thermal expansion",
+        "Specific heat capacity",
+        "Calorimetry",
+        "Change of state",
+        "Latent heat",
+        "Heat transfer: conduction, convection and radiation"
+      ]
+    },
+    {
+      "name": "Thermodynamics",
+      "weight": "high",
+      "topics": [
+        "Thermal equilibrium and the concept of temperature",
+        "Zeroth law of thermodynamics",
+        "Heat, work and internal energy",
+        "First law of thermodynamics",
+        "Isothermal and adiabatic processes",
+        "Second law of thermodynamics: reversible and irreversible processes"
+      ]
+    },
+    {
+      "name": "Kinetic Theory of Gases",
+      "weight": "medium",
+      "topics": [
+        "Equation of state of a perfect gas",
+        "Work done on compressing a gas",
+        "Kinetic theory of gases: assumptions",
+        "Concept of pressure",
+        "Kinetic interpretation of temperature",
+        "RMS speed of gas molecules",
+        "Degrees of freedom",
+        "Law of equipartition of energy and applications to specific heat capacities of gases",
+        "Mean free path",
+        "Avogadro's number"
+      ]
+    },
+    {
+      "name": "Oscillations and Waves",
+      "weight": "medium",
+      "topics": [
+        "Oscillations and periodic motion: time period, frequency",
+        "Displacement as a function of time",
+        "Periodic functions",
+        "Simple harmonic motion (S.H.M.) and its equation",
+        "Phase",
+        "Oscillations of a spring: restoring force and force constant",
+        "Energy in S.H.M.: kinetic and potential energies",
+        "Simple pendulum: derivation of expression for its time period",
+        "Wave motion",
+        "Longitudinal and transverse waves",
+        "Speed of the travelling wave",
+        "Displacement relation for a progressive wave",
+        "Principle of superposition of waves",
+        "Reflection of waves",
+        "Standing waves in strings and organ pipes",
+        "Fundamental mode and harmonics",
+        "Beats"
+      ]
+    },
+    {
+      "name": "Electrostatics",
+      "weight": "high",
+      "topics": [
+        "Electric charges: conservation of charge",
+        "Coulomb's law forces between two point charges",
+        "Forces between multiple charges",
+        "Superposition principle and continuous charge distribution",
+        "Electric field: electric field due to a point charge",
+        "Electric field lines",
+        "Electric dipole",
+        "Electric field due to a dipole",
+        "Torque on a dipole in a uniform electric field",
+        "Electric flux",
+        "Gauss's law and its applications",
+        "Field due to infinitely long uniformly charged straight wire",
+        "Field due to uniformly charged infinite plane sheet",
+        "Field due to uniformly charged thin spherical shell",
+        "Electric potential and its calculation for a point charge",
+        "Electric potential for electric dipole and system of charges",
+        "Potential difference",
+        "Equipotential surfaces",
+        "Electrical potential energy of a system of two point charges",
+        "Potential energy of electric dipole in an electrostatic field",
+        "Conductors and insulators",
+        "Dielectrics and electric polarization",
+        "Capacitors and capacitance",
+        "Combination of capacitors in series and parallel",
+        "Capacitance of a parallel plate capacitor with and without dielectric medium",
+        "Energy stored in a capacitor"
+      ]
+    },
+    {
+      "name": "Current Electricity",
+      "weight": "high",
+      "topics": [
+        "Electric current: drift velocity, mobility and their relation with electric current",
+        "Ohm's law",
+        "Electrical resistance",
+        "I-V characteristics of Ohmic and non-ohmic conductors",
+        "Electrical energy and power",
+        "Electrical resistivity and conductivity",
+        "Series and parallel combinations of resistors",
+        "Temperature dependence of resistance",
+        "Internal resistance",
+        "Potential difference and emf of a cell",
+        "Combination of cells in series and parallel",
+        "Kirchhoff's laws and their applications",
+        "Wheatstone bridge",
+        "Metre Bridge"
+      ]
+    },
+    {
+      "name": "Magnetic Effects of Current and Magnetism",
+      "weight": "high",
+      "topics": [
+        "Biot - Savart law and its application to the current carrying circular loop",
+        "Ampere's law and its applications to infinitely long current carrying straight wire and solenoid",
+        "Force on a moving charge in uniform magnetic and electric fields",
+        "Force on a current-carrying conductor in a uniform magnetic field",
+        "Force between two parallel currents carrying conductors",
+        "Definition of ampere",
+        "Torque experienced by a current loop in a uniform magnetic field",
+        "Moving coil galvanometer, its sensitivity and conversion to ammeter and voltmeter",
+        "Current loop as a magnetic dipole and its magnetic dipole moment",
+        "Bar magnet as an equivalent solenoid",
+        "Magnetic field lines",
+        "Magnetic field due to a magnetic dipole (bar magnet) along its axis and perpendicular to its axis",
+        "Torque on a magnetic dipole in a uniform magnetic field",
+        "Para-, dia- and ferromagnetic substances with examples",
+        "Effect of temperature on magnetic properties"
+      ]
+    },
+    {
+      "name": "Electromagnetic Induction and Alternating Currents",
+      "weight": "high",
+      "topics": [
+        "Electromagnetic induction: Faraday's law",
+        "Induced emf and current",
+        "Lenz's law",
+        "Eddy currents",
+        "Self and mutual inductance",
+        "Alternating currents",
+        "Peak and RMS value of alternating current/voltage",
+        "Reactance and impedance",
+        "LCR series circuit",
+        "Resonance",
+        "Power in AC circuits",
+        "Wattless current",
+        "AC generator and transformer"
+      ]
+    },
+    {
+      "name": "Electromagnetic Waves",
+      "weight": "medium",
+      "topics": [
+        "Displacement current",
+        "Electromagnetic waves and their characteristics",
+        "Transverse nature of electromagnetic waves",
+        "Electromagnetic spectrum (radio waves, microwaves, infrared, visible, ultraviolet, X-rays, Gamma rays)",
+        "Applications of electromagnetic waves"
+      ]
+    },
+    {
+      "name": "Optics",
+      "weight": "high",
+      "topics": [
+        "Reflection of light",
+        "Spherical mirrors",
+        "Mirror formula",
+        "Refraction of light at plane and spherical surfaces",
+        "Thin lens formula and lens maker formula",
+        "Total internal reflection and its applications",
+        "Magnification",
+        "Power of a lens",
+        "Combination of thin lenses in contact",
+        "Refraction of light through a prism",
+        "Microscope and astronomical telescope (reflecting and refracting) and their magnifying powers",
+        "Wave optics: wavefront and Huygens' Principle",
+        "Laws of reflection and refraction using Huygens principle",
+        "Interference: Young's double-slit experiment and expression for fringe width",
+        "Coherent sources and sustained interference of light",
+        "Diffraction due to a single slit",
+        "Width of central maximum",
+        "Polarization: plane-polarized light",
+        "Brewster's law",
+        "Uses of plane-polarized light and Polaroid"
+      ]
+    },
+    {
+      "name": "Dual Nature of Matter and Radiation",
+      "weight": "medium",
+      "topics": [
+        "Dual nature of radiation",
+        "Photoelectric effect",
+        "Hertz and Lenard's observations",
+        "Einstein's photoelectric equation",
+        "Particle nature of light",
+        "Matter waves: wave nature of particle",
+        "de-Broglie relation"
+      ]
+    },
+    {
+      "name": "Atoms and Nuclei",
+      "weight": "medium",
+      "topics": [
+        "Alpha-particle scattering experiment",
+        "Rutherford's model of atom",
+        "Bohr model",
+        "Energy levels",
+        "Hydrogen spectrum",
+        "Composition and size of nucleus",
+        "Atomic masses",
+        "Mass-energy relation",
+        "Mass defect",
+        "Binding energy per nucleon and its variation with mass number",
+        "Nuclear fission and fusion"
+      ]
+    },
+    {
+      "name": "Electronic Devices",
+      "weight": "medium",
+      "topics": [
+        "Semiconductors",
+        "Semiconductor diode: I-V characteristics in forward and reverse bias",
+        "Diode as a rectifier",
+        "I-V characteristics of LED, the photodiode, solar cell",
+        "Zener diode",
+        "Zener diode as a voltage regulator",
+        "Logic gates (OR, AND, NOT, NAND and NOR)"
+      ]
+    },
+    {
+      "name": "Experimental Skills",
+      "weight": "low",
+      "topics": [
+        "Vernier calipers - its use to measure the internal and external diameter and depth of a vessel",
+        "Screw gauge - its use to determine the thickness/diameter of thin sheet/wire",
+        "Simple pendulum - dissipation of energy by plotting a graph between the square of amplitude and time",
+        "Metre scale - the mass of a given object by the principle of moments",
+        "Young's modulus of elasticity of the material of a metallic wire",
+        "Surface tension of water by capillary rise and effect of detergents",
+        "Co-efficient of viscosity of a given viscous liquid by measuring the terminal velocity of a given spherical body",
+        "Speed of sound in air at room temperature using a resonance tube",
+        "Specific heat capacity of a given (i) solid and (ii) liquid by method of mixtures",
+        "The resistivity of the material of a given wire using a metre bridge",
+        "The resistance of a given wire using Ohm's law",
+        "Resistance and figure of merit of a galvanometer by half deflection method",
+        "The focal length of (i) Convex mirror (ii) Concave mirror and (iii) Convex lens, using the parallax method",
+        "The plot of the angle of deviation vs angle of incidence for a triangular prism",
+        "The refractive index of a glass slab using a travelling microscope",
+        "Characteristic curves of a p-n junction diode in forward and reverse bias",
+        "Characteristic curves of a Zener diode and finding reverse breakdown voltage",
+        "Identification of diode, LED, resistor, a capacitor from a mixed collection of such items"
+      ]
+    }
+  ]
+}

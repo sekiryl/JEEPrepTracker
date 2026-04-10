@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEE Preparation Tracker</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded&icon_names=function,orbit,science&display=block" rel="stylesheet" />
+    <style>
+        :root {
+            --base: #231e1c;
+            --mantle: #1a1614;
+            --crust: #0f0d0c;
+            --text: #e3d8c9;
+            --subtext1: #c5b7a3;
+            --subtext0: #a09585;
+            --overlay2: #7a6e64;
+            --overlay1: #5a5149;
+            --overlay0: #3a3530;
+            --surface2: #402f28;
+            --surface1: #352c26;
+            --surface0: #2a231e;
+            --red: #9a2a2a;
+            --maroon: #6d1e1e;
+            --green: #5c7c46;
+            --peach: #d4875d;
+            --blue: #3a5a7a;
+            --lavender: #7a6a9a;
+            --yellow: #d4af37;
+            --rosewater: #e7c8a9;
+            --flamingo: #c96d6d;
+            --pink: #b26888;
+            --mauve: #8a6a9a;
+            --teal: #4a8a8a;
+            --sky: #6a9aaa;
+            
+            /* Material You specific variables */
+            --md-primary: var(--peach);
+            --md-on-primary: var(--base);
+            --md-primary-container: var(--surface1);
+            --md-on-primary-container: var(--text);
+            --md-elevation-1: 0 2px 6px rgba(0, 0, 0, 0.15);
+            --md-elevation-2: 0 4px 8px rgba(0, 0, 0, 0.2);
+            --md-elevation-3: 0 6px 12px rgba(0, 0, 0, 0.25);
+            --md-shape-medium: 12px;
+            --md-shape-large: 16px;
+            --md-transition-duration: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--base);
+            color: var(--text);
+            font-family: 'Rubik', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* App Bar */
+        .app-bar {
+            background-color: var(--surface0);
+            color: var(--text);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            box-shadow: var(--md-elevation-1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .app-bar h1 {
+            color: var(--peach);
+            font-weight: 600;
+            font-size: 1.5rem;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        /* Main Content */
+        .main-content-wrapper {
+            flex: 1;
+            padding: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Subject Cards Grid */
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Subject Card */
+        .subject-card {
+            background-color: var(--surface0);
+            border-radius: var(--md-shape-large);
+            overflow: hidden;
+            box-shadow: var(--md-elevation-1);
+            transition: all var(--md-transition-duration) ease;
+        }
+
+        .subject-card:hover {
+            box-shadow: var(--md-elevation-3);
+            transform: translateY(-4px);
+        }
+
+        .subject-header {
+            background-color: var(--surface1);
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--overlay0);
+        }
+
+        .subject-icon {
+            background-color: var(--md-primary-container);
+            color: var(--md-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 1.25rem;
+        }
+
+        .subject-title {
+            font-weight: 500;
+            font-size: 1.25rem;
+            color: var(--rosewater);
+            margin: 0;
+        }
+
+        .subject-content {
+            padding: 1rem;
+        }
+
+        /* Chapter Items */
+        .chapter-item {
+            display: flex;
+            flex-direction: column;
+            padding: 0.875rem;
+            margin-bottom: 0.5rem;
+            border-radius: var(--md-shape-medium);
+            transition: background-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .chapter-item:hover {
+            background-color: var(--surface1);
+        }
+
+        .chapter-name-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .chapter-name {
+            color: var(--subtext1);
+            font-weight: 400;
+            flex-grow: 1;
+        }
+
+        .status-buttons-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .status-button {
+            flex-grow: 1;
+            background-color: transparent;
+            border: 1px solid var(--overlay0);
+            border-radius: 20px;
+            padding: 0.5rem;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .status-button:hover {
+            background-color: var(--overlay0);
+        }
+
+        .status-button.selected[data-status="Basic"] {
+            background-color: var(--red);
+            color: var(--base);
+            border-color: var(--red);
+        }
+
+        .status-button.selected[data-status="Mediocre"] {
+            background-color: var(--yellow);
+            color: var(--base);
+            border-color: var(--yellow);
+        }
+
+        .status-button.selected[data-status="Strong"] {
+            background-color: var(--green);
+            color: var(--base);
+            border-color: var(--green);
+        }
+
+        .status-button.selected[data-status="Expert"] {
+            background-color: var(--blue);
+            color: var(--text);
+            border-color: var(--blue);
+        }
+
+        .chapter-weight {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-left: 1rem;
+            text-transform: capitalize;
+        }
+
+        .weight-low {
+            background-color: var(--green);
+            color: var(--base);
+        }
+
+        .weight-medium {
+            background-color: var(--yellow);
+            color: var(--base);
+        }
+
+        .weight-high {
+            background-color: var(--red);
+            color: var(--base);
+        }
+
+        /* Status Select */
+        .status-select {
+            position: relative;
+            min-width: 120px;
+            flex-shrink: 0;
+        }
+
+        .status-select select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            width: 100%;
+            background-color: transparent;
+            border: 1px solid var(--overlay0);
+            border-radius: 20px;
+            padding: 0.5rem 3rem 0.5rem 1rem;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .status-select::after {
+            content: "▼";
+            font-size: 0.75rem;
+            color: var(--text);
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        /* Status Colors */
+        .status-select select[data-status="Not Started"] {
+            background-color: var(--surface1);
+            color: var(--text);
+        }
+        .status-select select[data-status="Basic"] {
+            background-color: var(--red);
+            color: var(--base);
+        }
+        .status-select select[data-status="Mediocre"] {
+            background-color: var(--yellow);
+            color: var(--base);
+        }
+        .status-select select[data-status="Strong"] {
+            background-color: var(--green);
+            color: var(--base);
+        }
+        .status-select select[data-status="Expert"] {
+            background-color: var(--blue);
+            color: var(--text);
+        }
+
+        /* Topics Container */
+        .topics-container {
+            margin-top: 0.5rem;
+            padding-left: 1.5rem;
+            border-left: 2px solid var(--surface1);
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.3s ease;
+        }
+
+        .topics-container.expanded {
+            max-height: none; /* Allow content to expand fully */
+            overflow-y: auto; /* Add scrollbar if content overflows */
+        }
+
+        .topics-list {
+            list-style: none;
+            padding: 0.5rem 0;
+        }
+
+        /* Topic Items */
+        .topic-item {
+            display: flex;
+            align-items: center;
+            padding: 0.625rem 0.5rem;
+            border-radius: 8px;
+            margin-bottom: 0.25rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .topic-item:hover {
+            background-color: var(--surface1);
+        }
+
+        .topic-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--overlay1);
+            border-radius: 4px;
+            margin-right: 0.75rem;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0; /* Fix for shrinking checkboxes */
+        }
+
+        .topic-checkbox:checked {
+            background-color: var(--peach);
+            border-color: var(--peach);
+        }
+
+        .topic-checkbox:checked::after {
+            content: "✓";
+            position: absolute;
+            color: var(--base);
+            font-size: 12px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .topic-label {
+            color: var(--subtext1);
+            font-size: 0.9375rem;
+            flex-grow: 1;
+            transition: all 0.2s ease;
+            word-break: break-word; /* Better text handling */
+        }
+
+        .topic-checkbox:checked + .topic-label {
+            text-decoration: line-through;
+            color: var(--subtext0);
+        }
+
+        /* Progress Summary */
+        .progress-summary {
+            background-color: var(--surface0);
+            border-radius: var(--md-shape-large);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--md-elevation-1);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .progress-item {
+            flex: 1;
+            min-width: 180px;
+            background-color: var(--surface1);
+            padding: 1rem;
+            border-radius: var(--md-shape-medium);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .progress-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--peach);
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-label {
+            color: var(--subtext0);
+            font-size: 0.875rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subject-card {
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .subject-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .subject-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .app-bar {
+                padding: 1rem;
+            }
+            
+            .app-bar h1 {
+                font-size: 1.25rem;
+            }
+            
+            .main-content-wrapper {
+                padding: 1rem;
+            }
+            
+            .progress-summary {
+                flex-direction: column;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--mantle);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--overlay1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--overlay2);
+        }
+    </style>
+</head>
+<body>
+    <header class="app-bar">
+        <h1>JEE Preparation Tracker</h1>
+    </header>
+    
+    <div class="main-content-wrapper">
+        <div class="progress-summary">
+            <div class="progress-item">
+                <div class="progress-value" id="overall-completion">0%</div>
+                <div class="progress-label">Overall Completion</div>
+            </div>
+            <div class="progress-item">
+                <div class="progress-value" id="chapters-started">0</div>
+                <div class="progress-label">Chapters Started</div>
+            </div>
+            <div class="progress-item">
+                <div class="progress-value" id="topics-completed">0</div>
+                <div class="progress-label">Topics Completed</div>
+            </div>
+        </div>
+        
+        <div id="chapters-container" class="subjects-grid"></div>
+    </div>
+
+    <script>
+        function toTitleCase(str) {
+            return str.replace(
+                /\w\S*/g,
+                function(txt) {
+                    return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase();
+                }
+            );
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const chaptersContainer = document.getElementById('chapters-container');
+            const statuses = ["Basic", "Mediocre", "Strong", "Expert"];
+            let chapterStatuses = {};
+            let topicStatuses = {};
+            let syllabusData = {};
+
+            try {
+                chapterStatuses = JSON.parse(localStorage.getItem('jeePreparationTracker')) || {};
+                topicStatuses = JSON.parse(localStorage.getItem('jeePreparationTrackerTopics')) || {};
+            } catch (e) {
+                console.error("Error parsing statuses from localStorage", e);
+                chapterStatuses = {};
+                topicStatuses = {};
+            }
+
+            async function fetchSyllabus() {
+                try {
+                    const [mathData, physicsData, chemData] = await Promise.all([
+                        fetch('syllabus/mathematics.json').then(response => response.json()),
+                        fetch('syllabus/physics.json').then(response => response.json()),
+                        fetch('syllabus/chemistry.json').then(response => response.json())
+                    ]);
+
+                    syllabusData = {
+                        "Mathematics": mathData,
+                        "Physics": physicsData,
+                        "Chemistry": chemData
+                    };
+
+                    renderChapters(syllabusData);
+                    updateProgressSummary(syllabusData);
+                } catch (error) {
+                    console.error("Failed to load syllabus:", error);
+                    chaptersContainer.innerHTML = '<p style="color: var(--red); padding: 2rem; text-align: center;">Error loading syllabus data. Please check the console for details.</p>';
+                }
+            }
+
+            function renderChapters(syllabus) {
+                chaptersContainer.innerHTML = '';
+                
+                for (const subject in syllabus) {
+                    if (!syllabus.hasOwnProperty(subject)) continue;
+
+                    const subjectCard = document.createElement('div');
+                    subjectCard.classList.add('subject-card');
+
+                    // Subject header
+                    const subjectHeader = document.createElement('div');
+                    subjectHeader.classList.add('subject-header');
+                    
+                    const subjectIcon = document.createElement('div');
+                    subjectIcon.classList.add('subject-icon');
+                    
+                    // Set appropriate icons for each subject
+                    if (subject === 'Mathematics') {
+                        subjectIcon.innerHTML = '<span class="material-symbols-rounded">function</span>';
+                    } else if (subject === 'Physics') {
+                        subjectIcon.innerHTML = '<span class="material-symbols-rounded">orbit</span>';
+                    } else if (subject === 'Chemistry') {
+                        subjectIcon.innerHTML = '<span class="material-symbols-rounded">science</span>';
+                    }
+                    
+                    const subjectTitle = document.createElement('h2');
+                    subjectTitle.classList.add('subject-title');
+                    subjectTitle.textContent = subject;
+                    
+                    subjectHeader.appendChild(subjectIcon);
+                    subjectHeader.appendChild(subjectTitle);
+                    subjectCard.appendChild(subjectHeader);
+                    
+                    // Subject content
+                    const subjectContent = document.createElement('div');
+                    subjectContent.classList.add('subject-content');
+
+                    if (syllabus[subject] && Array.isArray(syllabus[subject].chapters)) {
+                        syllabus[subject].chapters.forEach((chapter, index) => {
+                            try {
+                                if (typeof chapter !== 'object' || chapter === null || !chapter.name) {
+                                    console.error("Invalid chapter format:", chapter);
+                                    return;
+                                }
+
+                                const chapterItem = document.createElement('div');
+                                chapterItem.classList.add('chapter-item');
+
+                                const chapterNameContainer = document.createElement('div');
+                                chapterNameContainer.classList.add('chapter-name-container');
+
+                                const nameSpan = document.createElement('div');
+                                nameSpan.classList.add('chapter-name');
+                                nameSpan.textContent = toTitleCase(chapter.name);
+
+                                const weightSpan = document.createElement('span');
+                                weightSpan.classList.add('chapter-weight');
+                                weightSpan.classList.add(`weight-${chapter.weight}`);
+                                weightSpan.textContent = chapter.weight;
+
+                                chapterNameContainer.appendChild(nameSpan);
+                                chapterNameContainer.appendChild(weightSpan);
+
+                                const statusButtonsContainer = document.createElement('div');
+                                statusButtonsContainer.classList.add('status-buttons-container');
+
+                                const chapterId = `${subject}-${chapter.name}`.replace(/\s+/g, '-');
+
+                                statuses.forEach(status => {
+                                    const button = document.createElement('button');
+                                    button.classList.add('status-button');
+                                    button.textContent = status;
+                                    button.dataset.status = status;
+
+                                    if ((chapterStatuses[chapterId] || 'Not Started') === status) {
+                                        button.classList.add('selected');
+                                    }
+
+                                    button.addEventListener('click', () => {
+                                        const currentStatus = chapterStatuses[chapterId];
+                                        if (currentStatus === status) {
+                                            // Deselect the button
+                                            chapterStatuses[chapterId] = 'Not Started';
+                                            button.classList.remove('selected');
+                                        } else {
+                                            // Select the new button
+                                            chapterStatuses[chapterId] = status;
+                                            const buttons = statusButtonsContainer.querySelectorAll('.status-button');
+                                            buttons.forEach(btn => btn.classList.remove('selected'));
+                                            button.classList.add('selected');
+                                        }
+
+                                        localStorage.setItem('jeePreparationTracker', JSON.stringify(chapterStatuses));
+                                        updateProgressSummary(syllabusData);
+                                    });
+
+                                    statusButtonsContainer.appendChild(button);
+                                });
+
+                                chapterItem.appendChild(chapterNameContainer);
+                                chapterItem.appendChild(statusButtonsContainer);
+
+                                subjectContent.appendChild(chapterItem);
+
+                                const topicsContainer = document.createElement('div');
+                                topicsContainer.classList.add('topics-container');
+
+                                const topicsList = document.createElement('ul');
+                                topicsList.classList.add('topics-list');
+
+                                if (Array.isArray(chapter.topics)) {
+                                    chapter.topics.forEach(topicText => {
+                                        const topicItem = document.createElement('li');
+                                        topicItem.classList.add('topic-item');
+
+                                        const topicCheckbox = document.createElement('input');
+                                        topicCheckbox.type = 'checkbox';
+                                        topicCheckbox.classList.add('topic-checkbox');
+                                        const topicId = `${chapterId}-${topicText}`.replace(/\s+/g, '-');
+                                        topicCheckbox.id = topicId;
+                                        topicCheckbox.checked = topicStatuses[topicId] || false;
+
+                                        const topicLabel = document.createElement('label');
+                                        topicLabel.htmlFor = topicId;
+                                        topicLabel.classList.add('topic-label');
+                                                                                 const cleanedTopicText = topicText.replace(/^\d+\.\s*/, '');
+                                        topicLabel.textContent = cleanedTopicText;
+
+                                        topicCheckbox.addEventListener('change', () => {
+                                            topicStatuses[topicId] = topicCheckbox.checked;
+                                            localStorage.setItem('jeePreparationTrackerTopics', JSON.stringify(topicStatuses));
+                                            updateProgressSummary(syllabusData);
+                                        });
+
+                                        topicItem.appendChild(topicCheckbox);
+                                        topicItem.appendChild(topicLabel);
+                                        topicsList.appendChild(topicItem);
+                                    });
+                                }
+
+                                topicsContainer.appendChild(topicsList);
+                                subjectContent.appendChild(topicsContainer);
+
+                                nameSpan.addEventListener('click', () => {
+                                    topicsContainer.classList.toggle('expanded');
+                                });
+
+                            } catch (e) {
+                                console.error(`Error rendering chapter ${index} of ${subject}:`, chapter, e);
+                            }
+                        });
+                    } else {
+                        console.error(`No chapters found for subject: ${subject}`);
+                    }
+
+                    subjectCard.appendChild(subjectContent);
+                    chaptersContainer.appendChild(subjectCard);
+                }
+            }
+            
+            function updateProgressSummary(syllabus) {
+                let totalTopics = 0;
+                let completedTopics = 0;
+                let startedChapters = 0;
+                
+                // Count all topics and completed topics
+                for (const subject in syllabus) {
+                    if (syllabus.hasOwnProperty(subject) && syllabus[subject].chapters) {
+                        syllabus[subject].chapters.forEach(chapter => {
+                            const chapterId = `${subject}-${chapter.name}`.replace(/\s+/g, '-');
+                            
+                            // Check if chapter is started (not "Not Started")
+                            if (chapterStatuses[chapterId] && chapterStatuses[chapterId] !== "Not Started") {
+                                startedChapters++;
+                            }
+                            
+                            if (chapter.topics) {
+                                totalTopics += chapter.topics.length;
+                                
+                                // Count completed topics for this chapter
+                                chapter.topics.forEach(topic => {
+                                    const topicId = `${chapterId}-${topic}`.replace(/\s+/g, '-');
+                                    if (topicStatuses[topicId]) {
+                                        completedTopics++;
+                                    }
+                                });
+                            }
+                        });
+                    }
+                }
+                
+                // Calculate completion percentage
+                const completionPercentage = totalTopics > 0 ? Math.round((completedTopics / totalTopics) * 100) : 0;
+                
+                // Update the DOM
+                document.getElementById('overall-completion').textContent = `${completionPercentage}%`;
+                document.getElementById('chapters-started').textContent = startedChapters;
+                document.getElementById('topics-completed').textContent = completedTopics;
+            }
+
+            fetchSyllabus();
+        });
+    </script>
+</body>
+</html>
